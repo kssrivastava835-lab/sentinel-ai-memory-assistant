@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sentinel_memory_pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: sentinel_dev_password_change_me
+      POSTGRES_DB: sentinel_memory
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sentinel_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -d sentinel_memory"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sentinel_pgdata:
